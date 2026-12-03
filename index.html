@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aspera Astra · Intuitive Healer</title>
-  <meta name="description" content="Intuitive readings to guide you back to clarity, balance, and inner light.">
+  <title>Intuitive Energy Readings, Reiki &amp; Spiritual Coaching</title>
+  <meta name="description" content="Intuitive energy readings, spiritual guidance, and remote Reiki with Aspera Astra, a clairsentient, clairvoyant, and clairaudient intuitive reader in Pittsburgh. Online sessions available.">
+  <meta name="keywords" content="intuitive energy readings, intuitive reader, spiritual guidance, online intuitive readings, clairsentient, clairvoyant, clairaudient, spirit guide readings, spiritual coaching, intuitive coaching, personal growth coaching, energy healing, Reiki healing, remote Reiki, distance Reiki, Reiki practitioner, spiritual healing, personal transformation, self-discovery, energy blockages, Pittsburgh intuitive reader, Pittsburgh Reiki practitioner, Pittsburgh energy healing, spiritual coach Pittsburgh, online spiritual guidance">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -32,7 +33,7 @@
       --transition: 0.6s var(--ease);
     }
 
-    html { scroll-behavior: auto; }
+    html { scroll-behavior: auto; font-size: 118.75%; }
 
     body {
       touch-action: pan-y;
@@ -53,6 +54,18 @@
       color: var(--sky-deep);
     }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     /* ─── Ambient background ─── */
     .ambient {
       position: fixed;
@@ -60,10 +73,11 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 50% at 50% 100%, var(--warm-glow) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(160, 64, 119, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse 50% 30% at 80% 15%, rgba(123, 36, 28, 0.12) 0%, transparent 45%),
-        linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 45%, #0d1038 100%);
+        radial-gradient(ellipse 115% 60% at 50% 100%, rgba(211, 84, 0, 0.58) 0%, rgba(211, 84, 0, 0.34) 16%, rgba(196, 92, 18, 0.2) 32%, rgba(160, 64, 119, 0.09) 48%, transparent 64%),
+        radial-gradient(ellipse 85% 42% at 50% 100%, rgba(232, 106, 28, 0.34) 0%, rgba(211, 84, 0, 0.14) 38%, transparent 60%),
+        radial-gradient(ellipse 50% 38% at 18% 8%, rgba(160, 64, 119, 0.13) 0%, transparent 50%),
+        radial-gradient(ellipse 42% 32% at 84% 10%, rgba(112, 48, 120, 0.11) 0%, transparent 48%),
+        linear-gradient(180deg, #010106 0%, #020412 20%, #05072B 44%, #060e2e 72%, #0a1228 100%);
     }
 
     .hero-bg {
@@ -121,32 +135,15 @@
       animation: pulse 5s ease-in-out infinite;
     }
 
-    .stars {
+    .night-sky {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      opacity: 0.4;
-      background-image:
-        radial-gradient(1px 1px at 10% 20%, var(--cream-muted) 50%, transparent 50%),
-        radial-gradient(1px 1px at 30% 60%, var(--cream-muted) 50%, transparent 50%),
-        radial-gradient(1px 1px at 70% 30%, var(--cream-muted) 50%, transparent 50%),
-        radial-gradient(1px 1px at 90% 70%, var(--cream-muted) 50%, transparent 50%),
-        radial-gradient(1px 1px at 50% 10%, var(--cream-muted) 50%, transparent 50%),
-        radial-gradient(1px 1px at 15% 85%, var(--cream-muted) 50%, transparent 50%),
-        radial-gradient(1px 1px at 85% 45%, var(--cream-muted) 50%, transparent 50%);
-    }
-
-    /* ─── Wavy circle lines ─── */
-    .wave-field {
-      position: fixed;
-      inset: 0;
-      z-index: 6;
-      pointer-events: none;
       overflow: hidden;
     }
 
-    .wave-track {
+    .night-sky__track {
       position: absolute;
       top: 0;
       left: 0;
@@ -154,121 +151,30 @@
       will-change: transform;
     }
 
-    .wave-svg {
+    .night-sky__star {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .wave-strand-path {
-      fill: none;
-      stroke: rgba(0, 174, 239, 0.55);
-      stroke-width: 1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0;
-      will-change: opacity;
-    }
-
-    .wave-node {
-      --reveal: 0;
-      --depth: 1;
-      --twist: 0deg;
-      position: absolute;
-      width: var(--node-size, 36px);
-      height: var(--node-size, 36px);
-      opacity: calc(var(--reveal) * var(--depth));
-      transform: translate3d(-50%, -50%, 0) rotate(var(--twist)) scale(calc(0.04 + var(--reveal) * 0.96));
-      transform-origin: center center;
-    }
-
-    .wave-link {
-      position: absolute;
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        rgba(0, 174, 239, 0.06),
-        rgba(0, 174, 239, 0.5),
-        rgba(0, 174, 239, 0.06)
-      );
-      transform-origin: center center;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      will-change: opacity;
-    }
-
-    .wave-link--rung {
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        rgba(0, 174, 239, 0.14),
-        rgba(0, 174, 239, 0.42),
-        rgba(0, 174, 239, 0.14)
-      );
-    }
-
-    .wave-link--strand {
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        rgba(0, 174, 239, 0.06),
-        rgba(0, 174, 239, 0.55),
-        rgba(0, 174, 239, 0.06)
-      );
-    }
-
-    .wave-node__halo {
-      position: absolute;
-      inset: -22%;
       border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(0, 174, 239, 0.34) 0%,
-        rgba(0, 174, 239, 0.14) 45%,
-        transparent 68%
-      );
-      filter: blur(4px);
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0;
-      transform: scale(0.4);
-      transform-origin: center center;
+      background: #fff;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
     }
 
-    .wave-node__svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      color: rgba(0, 174, 239, 0.84);
-      z-index: 1;
+    .night-sky__star--bright {
+      box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.6),
+        0 0 14px rgba(255, 252, 238, 0.25);
     }
 
-    .wave-node__svg circle,
-    .wave-node__svg polygon,
-    .wave-node__svg path,
-    .wave-node__svg line {
-      vector-effect: non-scaling-stroke;
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--star-opacity, 0.6); transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: calc(var(--star-opacity, 0.6) * 0.45); transform: translate(-50%, -50%) scale(0.85); }
     }
 
-    .wave-node--large .wave-node__svg {
-      color: rgba(0, 174, 239, 0.92);
-    }
-
-    .wave-node--large .wave-node__halo {
-      inset: -38%;
-      background: radial-gradient(
-        circle,
-        rgba(0, 174, 239, 0.42) 0%,
-        rgba(0, 174, 239, 0.18) 42%,
-        transparent 72%
-      );
+    @media (prefers-reduced-motion: no-preference) {
+      .night-sky__star--twinkle {
+        animation: twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+        animation-delay: var(--twinkle-delay, 0s);
+      }
     }
 
     /* ─── Navigation ─── */
@@ -300,25 +206,87 @@
       text-decoration: none;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav__links {
       display: flex;
+      align-items: center;
+      justify-content: flex-end;
       gap: 2.5rem;
       list-style: none;
+      flex: 1;
+      margin-left: 2rem;
     }
 
     .nav__links a {
-      font-size: 0.75rem;
+      font-size: 11px;
       font-weight: 400;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--cream-soft);
       text-decoration: none;
+      white-space: nowrap;
       transition: color 0.3s ease;
     }
 
     .nav__links a:hover { color: var(--glow-blue); }
+
+    .nav__cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav__links a.btn {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      line-height: 1.2;
+      padding: 0.4rem 0.7rem;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .nav__links a.btn--primary {
+      color: var(--glow-blue);
+    }
+
+    .nav__links a.btn--primary:hover {
+      color: var(--cream);
+    }
+
+    .nav__links a.btn--secondary:hover {
+      color: var(--cream);
+    }
+
+    .nav__icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 0.35rem;
+    }
+
+    .nav__links a.nav__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream-soft);
+      line-height: 0;
+      padding: 0.35rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav__links a.nav__icon:hover {
+      color: var(--glow-blue);
+    }
+
+    .nav__icon svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
 
     .nav__social {
       display: inline-flex;
@@ -333,25 +301,6 @@
       flex-shrink: 0;
       display: block;
       object-fit: contain;
-    }
-
-    .nav__donate {
-      display: inline-flex;
-      align-items: center;
-      letter-spacing: normal;
-      text-transform: none;
-      opacity: 1;
-    }
-
-    .nav__donate:hover {
-      color: inherit;
-      opacity: 0.85;
-    }
-
-    .nav__donate img {
-      display: block;
-      height: 36px;
-      border: 0;
     }
 
     .nav__toggle {
@@ -379,7 +328,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: flex-start;
       padding: 7rem 2rem 5rem;
       text-align: center;
     }
@@ -520,10 +469,10 @@
     }
 
     .readings__disclosure p {
-      font-size: 0.85rem;
-      font-weight: 300;
+      font-size: 0.8rem;
+      font-weight: 400;
       line-height: 1.75;
-      color: var(--cream-soft);
+      color: var(--cream);
       margin: 0;
     }
 
@@ -531,18 +480,46 @@
       margin-top: 0.85rem;
     }
 
-    /* ─── Intuitive Readings ─── */
+    .readings__read-more {
+      margin-top: 1.25rem;
+      padding: 0.65rem 1.5rem;
+      background: transparent;
+      color: var(--glow-blue);
+      border: 1px solid rgba(0, 174, 239, 0.45);
+      font-family: var(--body);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .readings__read-more:hover,
+    .readings__read-more:focus-visible {
+      color: var(--cream);
+      border-color: var(--glow-blue);
+      background: var(--glow-blue-dim);
+      box-shadow: 0 0 20px var(--glow-blue-dim);
+      outline: none;
+    }
+
+    /* ─── Services ─── */
     .readings {
-      background: linear-gradient(180deg, rgba(5, 7, 43, 0.62) 0%, rgba(10, 14, 69, 0.48) 50%, rgba(5, 7, 43, 0.62) 100%);
+      background: linear-gradient(180deg, rgba(5, 7, 43, 0.38) 0%, rgba(10, 14, 69, 0.22) 50%, rgba(5, 7, 43, 0.28) 100%);
     }
 
     .readings__grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 2rem;
+      align-items: stretch;
     }
 
     .service-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
       padding: 2.5rem 2rem;
       border: 1px solid rgba(0, 174, 239, 0.12);
       background: rgba(10, 14, 69, 0.35);
@@ -573,11 +550,173 @@
 
     .service-card:hover::before { opacity: 1; }
 
-    .service-card__icon {
-      width: 48px;
-      height: 48px;
+    .service-card__moon {
+      position: relative;
+      width: 52px;
+      height: 52px;
       margin-bottom: 1.25rem;
-      color: var(--glow-blue);
+      flex-shrink: 0;
+    }
+
+    .service-card__moon-glow {
+      position: absolute;
+      inset: -38%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(0, 174, 239, 0.38) 0%,
+        rgba(0, 174, 239, 0.16) 42%,
+        transparent 72%
+      );
+      filter: blur(6px);
+    }
+
+    .service-card__moon-disc {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 36% 34%, #fffef8 0%, #f7f2e4 28%, #ebe3cf 58%, #d8cdb5 100%);
+      box-shadow:
+        0 0 14px rgba(255, 252, 238, 0.32),
+        0 0 26px rgba(0, 174, 239, 0.22),
+        inset -6px -5px 12px rgba(170, 158, 130, 0.22);
+    }
+
+    .service-card__moon--full .service-card__moon-disc::before {
+      content: '';
+      position: absolute;
+      width: 18%;
+      height: 18%;
+      top: 28%;
+      left: 22%;
+      border-radius: 50%;
+      background: rgba(195, 185, 158, 0.3);
+      box-shadow: 14px 10px 0 -3px rgba(185, 175, 148, 0.2);
+    }
+
+    .service-card__moon--half .service-card__moon-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(10, 14, 69, 0.94);
+      transform: translateX(48%);
+      z-index: 2;
+    }
+
+    .service-card__moon--quarter .service-card__moon-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(10, 14, 69, 0.94);
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .service-card__moon--eclipse .service-card__moon-glow {
+      inset: -55%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 252, 238, 0.28) 0%,
+        rgba(211, 84, 0, 0.34) 28%,
+        rgba(0, 174, 239, 0.2) 52%,
+        transparent 72%
+      );
+      filter: blur(8px);
+    }
+
+    .service-card__moon--eclipse .service-card__moon-disc {
+      background: radial-gradient(circle at 50% 50%, #07050f 0%, #020208 100%);
+      box-shadow:
+        0 0 0 1.5px rgba(255, 252, 238, 0.7),
+        0 0 10px rgba(255, 252, 238, 0.45),
+        0 0 22px rgba(211, 84, 0, 0.42),
+        0 0 36px rgba(0, 174, 239, 0.3),
+        inset 0 0 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .service-card__moon--eclipse .service-card__moon-disc::before {
+      content: '';
+      position: absolute;
+      inset: -18%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 252, 238, 0.35);
+      box-shadow:
+        0 0 12px rgba(255, 252, 238, 0.25),
+        0 0 24px rgba(211, 84, 0, 0.2);
+      z-index: 0;
+    }
+
+    .service-card__moon--eclipse .service-card__moon-disc::after {
+      content: '';
+      position: absolute;
+      width: 108%;
+      height: 108%;
+      top: -4%;
+      left: -4%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        transparent 42%,
+        rgba(255, 252, 238, 0.18) 46%,
+        rgba(211, 84, 0, 0.28) 50%,
+        rgba(0, 174, 239, 0.14) 54%,
+        transparent 58%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .readings__pro-bono-star {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .readings__pro-bono-star-glow {
+      position: absolute;
+      inset: -46%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 252, 238, 0.72) 0%,
+        rgba(0, 174, 239, 0.42) 36%,
+        rgba(0, 174, 239, 0.12) 58%,
+        transparent 74%
+      );
+      filter: blur(7px);
+    }
+
+    .readings__pro-bono-star svg {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      fill: #fffef6;
+      filter:
+        drop-shadow(0 0 4px rgba(255, 252, 238, 0.95))
+        drop-shadow(0 0 10px rgba(0, 174, 239, 0.75))
+        drop-shadow(0 0 18px rgba(0, 174, 239, 0.4));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .readings__pro-bono-star-glow {
+        animation: starGlow 3.8s ease-in-out infinite;
+      }
+
+      .readings__pro-bono-star svg {
+        animation: starGlow 3.8s ease-in-out infinite;
+      }
+    }
+
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.82; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
     }
 
     .service-card__title {
@@ -589,11 +728,51 @@
     }
 
     .service-card__text {
-      font-size: 0.875rem;
+      font-size: 0.8rem;
       font-weight: 300;
       color: var(--cream-soft);
-      line-height: 1.8;
+      line-height: 1.7;
       margin-bottom: 1.25rem;
+    }
+
+    .service-card__more {
+      margin: -0.4rem 0 0.85rem;
+    }
+
+    .service-card__more p {
+      font-size: 0.75rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--cream);
+    }
+
+    .service-card__more p + p {
+      margin-top: 0.75rem;
+    }
+
+    .service-card__read-more {
+      display: inline-block;
+      margin: -0.45rem 0 1.15rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--cream);
+      font-family: var(--body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-color: rgba(242, 233, 228, 0.4);
+      cursor: pointer;
+    }
+
+    .service-card__read-more:hover,
+    .service-card__read-more:focus-visible {
+      color: var(--cream);
+      text-decoration-color: var(--glow-blue);
+      outline: none;
     }
 
     .service-card__includes {
@@ -696,6 +875,15 @@
       box-shadow: 0 0 16px var(--glow-blue-dim);
     }
 
+    .service-card > .service-card__book-btn {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .service-card > .service-card__read-more {
+      align-self: flex-start;
+    }
+
     .service-card__link {
       font-size: 0.65rem;
       font-weight: 500;
@@ -710,15 +898,26 @@
 
     .readings__pro-bono {
       margin-top: 4rem;
-      padding: 2.75rem 2rem 3rem;
-      max-width: 640px;
+      padding: 2.75rem 2.25rem 2.5rem;
+      max-width: 720px;
       margin-left: auto;
       margin-right: auto;
       text-align: center;
       border: 1px solid rgba(0, 174, 239, 0.18);
-      background: rgba(10, 14, 69, 0.32);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 174, 239, 0.08), transparent 62%),
+        rgba(10, 14, 69, 0.32);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+    }
+
+    .readings__pro-bono-kicker {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--glow-blue);
+      margin-bottom: 0.55rem;
     }
 
     .readings__pro-bono-title {
@@ -730,92 +929,149 @@
     }
 
     .readings__pro-bono-text {
-      font-size: 0.875rem;
+      font-size: 0.82rem;
       font-weight: 300;
       line-height: 1.8;
       color: var(--cream-soft);
-      margin-bottom: 2rem;
+      max-width: 34rem;
+      margin: 0 auto 1.5rem;
     }
 
-    .readings__pro-bono-form {
-      max-width: 480px;
-      margin: 0 auto;
+    .readings__pro-bono-text a {
+      color: var(--glow-blue);
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 174, 239, 0.45);
+      text-underline-offset: 0.15em;
+      transition: color 0.3s ease;
+    }
+
+    .readings__pro-bono-text a:hover {
+      color: var(--cream);
+    }
+
+    .readings__pro-bono-email {
+      margin-top: 1.75rem;
+    }
+
+    .readings__pro-bono-return {
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(0, 174, 239, 0.16);
+    }
+
+    .readings__pro-bono-return-text {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--cream-soft);
+      line-height: 1.7;
+      max-width: 28rem;
+      margin: 0.35rem auto 1.25rem;
+    }
+
+    .readings__pro-bono-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0.45rem;
+      max-width: 26rem;
+      margin: 0 auto 0.85rem;
+    }
+
+    .readings__pro-bono-link {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      text-align: left;
+      align-items: center;
+      justify-content: center;
+      gap: 0.1rem;
+      padding: 0.65rem 0.4rem 0.7rem;
+      text-decoration: none;
+      border: 1px solid rgba(0, 174, 239, 0.28);
+      background: rgba(0, 174, 239, 0.06);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .readings__pro-bono-form input,
-    .readings__pro-bono-form textarea {
-      width: 100%;
-      padding: 1rem 1.25rem;
-      background: rgba(10, 14, 69, 0.5);
-      border: 1px solid rgba(0, 174, 239, 0.15);
-      color: var(--cream);
-      font-family: var(--body);
-      font-size: 0.85rem;
-      font-weight: 300;
-      outline: none;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .readings__pro-bono-form input::placeholder,
-    .readings__pro-bono-form textarea::placeholder {
-      color: var(--cream-muted);
-    }
-
-    .readings__pro-bono-form input:focus,
-    .readings__pro-bono-form textarea:focus {
+    .readings__pro-bono-link:hover,
+    .readings__pro-bono-link:focus-visible {
+      background: rgba(0, 174, 239, 0.14);
       border-color: var(--glow-blue);
-      box-shadow: 0 0 20px var(--glow-blue-dim);
+      box-shadow: 0 0 22px var(--glow-blue-dim);
+      outline: none;
     }
 
-    .readings__pro-bono-form textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    .readings__pro-bono-form input[type="file"] {
-      padding: 0.85rem 1.25rem;
-      font-size: 0.8rem;
-      color: var(--cream-soft);
-    }
-
-    .readings__pro-bono-form input[type="file"]::file-selector-button {
-      margin-right: 1rem;
-      padding: 0.45rem 0.85rem;
-      border: 1px solid rgba(0, 174, 239, 0.35);
-      background: rgba(0, 174, 239, 0.1);
+    .readings__pro-bono-link svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      margin-bottom: 0.15rem;
       color: var(--glow-blue);
-      font-family: var(--body);
-      font-size: 0.65rem;
+    }
+
+    .readings__pro-bono-link-kicker {
+      font-size: 0.58rem;
       font-weight: 500;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      cursor: pointer;
+      color: var(--glow-blue);
     }
 
-    .readings__pro-bono-form .btn {
-      width: 100%;
-      margin-top: 0.25rem;
-      cursor: pointer;
-      border: none;
+    .readings__pro-bono-link-name {
+      font-family: var(--heading);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      line-height: 1.2;
     }
 
-    .readings__pro-bono-note {
-      font-size: 0.75rem;
+    .readings__pro-bono-link-meta {
+      font-size: 0.52rem;
       font-weight: 300;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
       color: var(--cream-muted);
-      line-height: 1.6;
-      margin-top: 0.25rem;
+      max-width: 100%;
+    }
+
+    .readings__pro-bono-review {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: 0.95rem 1.25rem 1.05rem;
+      text-decoration: none;
+      border: 1px solid rgba(211, 84, 0, 0.35);
+      background: rgba(211, 84, 0, 0.08);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .readings__pro-bono-review:hover,
+    .readings__pro-bono-review:focus-visible {
+      background: rgba(211, 84, 0, 0.16);
+      border-color: var(--sunset-orange);
+      box-shadow: 0 0 22px var(--warm-glow);
+      outline: none;
+    }
+
+    .readings__pro-bono-review .readings__pro-bono-link-kicker {
+      color: #e8a06a;
+    }
+
+    .readings__pro-bono-review .readings__pro-bono-link-name {
+      font-size: 1.25rem;
+    }
+
+    @media (max-width: 560px) {
+      .readings__pro-bono {
+        padding: 2.25rem 1.15rem 2rem;
+      }
     }
 
     /* ─── About ─── */
     .about {
       position: relative;
       overflow: hidden;
-      background: rgba(5, 7, 43, 0.58);
+      background: rgba(5, 7, 43, 0.32);
     }
 
     .about .section-inner {
@@ -838,29 +1094,23 @@
       align-self: start;
       width: 100%;
       isolation: isolate;
-      background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 55%, #0d1038 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 0.75rem;
+      min-height: 420px;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 42%, rgba(0, 174, 239, 0.1) 0%, transparent 72%),
+        linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 55%, #0d1038 100%);
     }
 
     .about__image img {
       display: block;
-      width: 100%;
+      width: min(100%, 250px);
       height: auto;
-      mix-blend-mode: lighten;
-      opacity: 0.88;
-      -webkit-mask-image: radial-gradient(
-        ellipse 100% 100% at 50% 46%,
-        rgba(0, 0, 0, 1) 42%,
-        rgba(0, 0, 0, 0.75) 68%,
-        rgba(0, 0, 0, 0.25) 88%,
-        transparent 100%
-      );
-      mask-image: radial-gradient(
-        ellipse 100% 100% at 50% 46%,
-        rgba(0, 0, 0, 1) 42%,
-        rgba(0, 0, 0, 0.75) 68%,
-        rgba(0, 0, 0, 0.25) 88%,
-        transparent 100%
-      );
+      margin: 0 auto;
+      opacity: 0.96;
+      filter: drop-shadow(0 0 18px rgba(0, 174, 239, 0.18));
     }
 
     .about__image::after {
@@ -868,21 +1118,9 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      mix-blend-mode: soft-light;
-      opacity: 0.4;
+      opacity: 0.22;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      -webkit-mask-image: radial-gradient(
-        ellipse 98% 100% at 50% 48%,
-        transparent 38%,
-        rgba(0, 0, 0, 0.55) 72%,
-        rgba(0, 0, 0, 1) 100%
-      );
-      mask-image: radial-gradient(
-        ellipse 98% 100% at 50% 48%,
-        transparent 38%,
-        rgba(0, 0, 0, 0.55) 72%,
-        rgba(0, 0, 0, 1) 100%
-      );
+      mix-blend-mode: soft-light;
     }
 
     .about__content {
@@ -907,14 +1145,136 @@
       text-align: center;
       line-height: 1.5;
       letter-spacing: 0.02em;
-      margin-top: 2.5rem;
+      max-width: 680px;
+      margin: 3rem auto 0;
+    }
+
+    /* ─── Testimonials ─── */
+    .testimonials {
+      background: linear-gradient(180deg, rgba(5, 7, 43, 0.22) 0%, rgba(10, 14, 69, 0.18) 50%, rgba(5, 7, 43, 0.32) 100%);
+    }
+
+    .testimonials__carousel {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .testimonials__viewport {
+      overflow: hidden;
+      transition: height 0.45s var(--ease);
+    }
+
+    .testimonials__track {
+      display: flex;
+      align-items: flex-start;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .testimonial-card {
+      flex: 0 0 100%;
+      box-sizing: border-box;
+      padding: 2rem 1.75rem;
+      border: 1px solid rgba(0, 174, 239, 0.12);
+      background: rgba(10, 14, 69, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .testimonial-card__quote {
+      font-family: var(--heading);
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--cream);
+      margin: 0;
+      flex: 1;
+    }
+
+    .testimonial-card__quote::before {
+      content: '\201C';
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--glow-blue);
+      margin-bottom: 0.5rem;
+      font-style: normal;
+    }
+
+    .testimonial-card__author {
+      margin-top: auto;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--glow-blue);
+    }
+
+    .testimonial-card__author a {
+      color: var(--glow-blue);
+      text-decoration: none;
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+
+    .testimonial-card__author a:hover {
+      color: var(--cream);
+    }
+
+    .testimonial-card__author a {
+      color: var(--glow-blue);
+      text-decoration: none;
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+
+    .testimonial-card__author a:hover {
+      color: var(--cream);
+    }
+
+    .testimonials__controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .testimonials__btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid rgba(0, 174, 239, 0.35);
+      background: transparent;
+      color: var(--cream);
+      font-family: var(--heading);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .testimonials__btn:hover,
+    .testimonials__btn:focus-visible {
+      color: var(--glow-blue);
+      border-color: var(--glow-blue);
+    }
+
+    .testimonials__status {
+      min-width: 4.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-soft);
     }
 
     /* ─── Contact ─── */
     .contact {
       text-align: center;
       padding-bottom: 8rem;
-      background: linear-gradient(180deg, rgba(5, 7, 43, 0.58) 0%, rgba(5, 7, 43, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(5, 7, 43, 0.28) 0%, rgba(5, 7, 43, 0.42) 100%);
     }
 
     .contact__form {
@@ -975,8 +1335,8 @@
       z-index: 5;
       text-align: center;
       padding: 2rem;
-      border-top: 1px solid rgba(0, 174, 239, 0.08);
-      background: var(--sky-deep);
+      border-top: 1px solid rgba(211, 84, 0, 0.18);
+      background: linear-gradient(180deg, rgba(5, 7, 43, 0.12) 0%, rgba(12, 10, 28, 0.45) 55%, rgba(28, 14, 6, 0.55) 100%);
     }
 
     .footer p,
@@ -1043,7 +1403,28 @@
     }
 
     /* ─── Responsive ─── */
-    @media (max-width: 768px) {
+    @media (max-width: 1480px) {
+      .nav {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      .nav__links {
+        gap: 1.15rem;
+      }
+
+      .nav__cta {
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .testimonials__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1120px) {
       .nav__links {
         position: fixed;
         top: 0;
@@ -1063,11 +1444,61 @@
 
       .nav__links.open { right: 0; }
 
+      .nav__cta {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        margin-left: 0;
+        flex: none;
+        justify-content: center;
+      }
+
+      .nav__links a.btn {
+        white-space: normal;
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .nav__icons {
+        gap: 0.85rem;
+        margin-left: 0;
+      }
+
+      .nav__links a.nav__icon {
+        padding: 0.55rem;
+      }
+
+      .nav__icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
       .nav__toggle { display: block; }
 
+      .hero__eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        margin-bottom: 0.35rem;
+        white-space: nowrap;
+      }
+
+      .hero__title {
+        font-size: 2.4rem;
+        margin-bottom: 0.85rem;
+        text-shadow: 0 2px 22px rgba(5, 7, 43, 0.95), 0 0 28px rgba(5, 7, 43, 0.8);
+      }
+    }
+
+    @media (max-width: 768px) {
       .readings__grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
+      }
+
+      .testimonials__grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
       }
 
       .about__layout {
@@ -1083,26 +1514,11 @@
       }
 
       .about__image img {
-        width: 100%;
+        width: min(100%, 220px);
         height: auto;
-        object-fit: unset;
-        object-position: unset;
-        mix-blend-mode: lighten;
-        opacity: 0.92;
-        -webkit-mask-image: linear-gradient(
-          to bottom,
-          transparent 0%,
-          rgba(0, 0, 0, 1) 5%,
-          rgba(0, 0, 0, 1) 90%,
-          transparent 100%
-        );
-        mask-image: linear-gradient(
-          to bottom,
-          transparent 0%,
-          rgba(0, 0, 0, 1) 5%,
-          rgba(0, 0, 0, 1) 90%,
-          transparent 100%
-        );
+        margin: 0 auto;
+        opacity: 0.96;
+        filter: drop-shadow(0 0 18px rgba(0, 174, 239, 0.18));
       }
 
       .about__image::after {
@@ -1154,9 +1570,7 @@
     <div class="hero-bg__fade" aria-hidden="true"></div>
   </div>
 
-  <div class="stars" aria-hidden="true"></div>
-
-  <div class="wave-field" id="wave-field" aria-hidden="true"></div>
+  <div class="night-sky" id="night-sky" data-below-hero="true" aria-hidden="true"></div>
 
   <nav class="nav" aria-label="Main navigation">
     <a href="index.html" class="nav__logo">Aspera Astra</a>
@@ -1164,181 +1578,312 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav__links">
-      <li><a href="#intuitive-readings">Intuitive Readings</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
       <li><a href="#contact">Contact Me</a></li>
-      <li>
+      <li class="nav__cta">
+        <a href="#" class="btn btn--secondary">Astrology App</a>
         <a
-          href="https://www.instagram.com/asperaastra_healingspirit"
-          class="nav__social"
+          href="https://calendly.com/aspera-astra"
+          class="btn btn--primary"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Follow me on Instagram"
         >
-          Follow Me
+          Book a consultation
         </a>
-      </li>
-      <li>
-        <a
-          href="https://ko-fi.com/V5K32149ZX"
-          class="nav__donate"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Donate on Ko-fi"
-        >
-          <img
-            src="https://storage.ko-fi.com/cdn/kofi6.png?v=6"
-            height="36"
-            alt="Buy Me a Coffee at ko-fi.com"
+        <span class="nav__icons">
+          <a
+            href="https://www.instagram.com/asperaastra_healingspirit"
+            class="nav__icon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
           >
-        </a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+          <a href="https://www.reddit.com/r/SpellcasterReviews/" class="nav__icon" target="_blank" rel="noopener noreferrer" aria-label="Reddit">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13.2" r="6.2"></circle>
+              <circle cx="9.4" cy="12.6" r="0.8" fill="currentColor" stroke="none"></circle>
+              <circle cx="14.6" cy="12.6" r="0.8" fill="currentColor" stroke="none"></circle>
+              <path d="M9.3 15.4c.8.7 1.7 1 2.7 1s1.9-.3 2.7-1"></path>
+              <path d="M16.2 8.4 17.5 5.4"></path>
+              <circle cx="18.2" cy="4.7" r="1"></circle>
+            </svg>
+          </a>
+        </span>
       </li>
     </ul>
   </nav>
 
   <header class="hero">
     <div class="hero__content">
-      <p class="hero__eyebrow">Intuitive Healer</p>
+      <p class="hero__eyebrow">Intuitive energy reader</p>
       <h1 class="hero__title">Aspera Astra</h1>
       <p class="hero__subtitle">
         Guiding you through the spaces between where intuition meets healing,
         and clarity begins to bloom.
       </p>
       <div class="hero__cta">
-        <a href="#intuitive-readings" class="btn btn--primary">Intuitive Readings</a>
+        <a href="#services" class="btn btn--primary">Services</a>
         <a href="#contact" class="btn btn--secondary">Contact Me</a>
       </div>
     </div>
   </header>
 
-  <section class="readings" id="intuitive-readings">
+  <section class="readings" id="services">
     <div class="section-inner">
       <p class="section-label reveal">What I Offer</p>
-      <h2 class="section-title reveal">Intuitive Readings</h2>
+      <h2 class="section-title reveal">Services</h2>
 
       <div class="readings__disclosure reveal">
         <p>
-          My work is rooted in intuitive energy. What comes through in a reading is not always
-          a glimpse of the future. More often, it is what you need to hear right now to grow.
+          I am a clairsentient, clairvoyant, and clairaudient spiritual channel, acting as a bridge between the spirit world and the physical world. I can help you gain clarity, identify energetic blockages, reconnect with your inner wisdom, and support your personal and spiritual growth.
         </p>
-        <p>
-          I believe the future is fluid. We are here to learn lessons, and those lessons may show up
-          in many different ways.
-        </p>
+        <div class="readings__disclosure-more" id="readings-disclosure-more" hidden>
+          <p>
+            These blockages can stem from many sources, including past experiences, limiting beliefs, unresolved emotions, family patterns, or what some traditions describe as karmic lessons carried from this life or others. Often, the stories we tell ourselves become the very barriers that prevent us from moving forward.
+          </p>
+          <p>
+            What comes through in a reading is not necessarily a prediction of the future. More often, it is guidance about what you need to understand, heal, or embrace in the present moment. The messages are intended to help you gain clarity, release what no longer serves you, and align more fully with your highest path and purpose.
+          </p>
+          <p>
+            I believe the future is fluid rather than fixed. We are here to learn, grow, and evolve, and life's lessons can appear in many different forms. A reading offers insight into the energies and opportunities surrounding you, empowering you to make conscious choices that shape your own journey.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="readings__read-more"
+          id="readings-read-more"
+          aria-expanded="false"
+          aria-controls="readings-disclosure-more"
+        >
+          Read More
+        </button>
       </div>
 
       <div class="readings__grid">
         <article class="service-card reveal">
-          <svg class="service-card__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="0.75" opacity="0.4"/>
-            <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="0.75" opacity="0.6"/>
-            <circle cx="24" cy="24" r="4" fill="currentColor"/>
-            <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="currentColor" stroke-width="0.75" opacity="0.5"/>
-          </svg>
-          <h3 class="service-card__title">Essential Reading</h3>
+          <div class="service-card__moon service-card__moon--half" aria-hidden="true">
+            <div class="service-card__moon-glow"></div>
+            <div class="service-card__moon-disc">
+              <span class="service-card__moon-shadow"></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Essential Readings</h3>
           <p class="service-card__text">
-            A focused intuitive reading using your photo to illuminate the patterns,
-            questions, and opportunities calling for your attention.
+            An essential reading is a shorter reading for follow-up questions and concerns that need clarity, without a long reflection.
           </p>
+          <div class="service-card__more" id="essential-readings-more" hidden>
+            <p>
+              This reading is held online via Google Meet. Your personal meeting link will be included in the confirmation email you receive upon booking.
+            </p>
+            <p>
+              Together, we explore patterns, relationships, life transitions, and opportunities for growth to help you reconnect with your inner wisdom.
+            </p>
+            <p>
+              The future is not fixed; it is fluid and shaped by your choices, intentions, and actions. An intuitive reading offers insight into the energies and possibilities surrounding your path, empowering you to make decisions that align with your highest good.
+            </p>
+            <p>
+              This service is intended for personal and spiritual growth and is not a substitute for medical, psychological, legal, or financial advice.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="service-card__read-more"
+            id="essential-readings-read-more"
+            aria-expanded="false"
+            aria-controls="essential-readings-more"
+          >
+            Read more
+          </button>
           <div class="service-card__options">
             <div class="service-card__option">
               <div class="service-card__option-head">
-                <p class="service-card__option-title">Via Email</p>
-                <a href="https://ko-fi.com/V5K32149ZX" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
+                <p class="service-card__option-title">15 min Chat — $25</p>
+                <a href="https://calendly.com/aspera-astra/30-minute-intuitive-energy-reading-clone?back=1&month=2026-11" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
               </div>
-              <p class="service-card__option-text">
-                Send me your photo and I'll respond with a written reading sharing
-                what I intuitively pick up for you.
-              </p>
-              <p class="service-card__option-cost">Donation basis · US dollars</p>
             </div>
             <div class="service-card__option">
               <div class="service-card__option-head">
-                <p class="service-card__option-title">Via Chat</p>
-                <a href="readings.html?tier=essential&modality=chat#book" class="service-card__book-btn">Book</a>
+                <p class="service-card__option-title">15 min Call — $35</p>
+                <a href="https://calendly.com/aspera-astra/15-minute-intuitive-energy-reading-clone?back=1&month=2026-11" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
               </div>
-              <p class="service-card__option-text">
-                A 15-minute live session where we can talk through your reading
-                and explore the questions on your mind.
-              </p>
-              <p class="service-card__option-cost">$20 US dollars</p>
             </div>
           </div>
         </article>
 
         <article class="service-card reveal">
-          <svg class="service-card__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="0.75" opacity="0.4"/>
-            <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="0.75" opacity="0.6"/>
-            <path d="M24 6v36M6 24h36" stroke="currentColor" stroke-width="0.75" opacity="0.35"/>
-            <path d="M10.5 10.5l27 27M37.5 10.5l-27 27" stroke="currentColor" stroke-width="0.75" opacity="0.25"/>
-            <circle cx="24" cy="14" r="2" fill="currentColor" opacity="0.7"/>
-            <circle cx="34" cy="24" r="2" fill="currentColor" opacity="0.7"/>
-            <circle cx="24" cy="34" r="2" fill="currentColor" opacity="0.7"/>
-            <circle cx="14" cy="24" r="2" fill="currentColor" opacity="0.7"/>
-          </svg>
-          <h3 class="service-card__title">Complete Reading</h3>
+          <div class="service-card__moon service-card__moon--full" aria-hidden="true">
+            <div class="service-card__moon-glow"></div>
+            <div class="service-card__moon-disc"></div>
+          </div>
+          <h3 class="service-card__title">Full Readings</h3>
           <p class="service-card__text">
-            A comprehensive reading weaving together intuitive insight, palmistry,
-            and your Vedic natal chart for a fuller picture of your path.
+            A full intuitive reading is a heart-centered session offering clarity, guidance, and insight into your current life circumstances by tuning into your energy.
           </p>
+          <div class="service-card__more" id="full-readings-more" hidden>
+            <p>
+              This reading is held online via Google Meet. Your personal meeting link will be included in the confirmation email you receive upon booking.
+            </p>
+            <p>
+              Together, we explore patterns, relationships, life transitions, and opportunities for growth to help you reconnect with your inner wisdom.
+            </p>
+            <p>
+              The future is not fixed; it is fluid and shaped by your choices, intentions, and actions. An intuitive reading offers insight into the energies and possibilities surrounding your path, empowering you to make decisions that align with your highest good.
+            </p>
+            <p>
+              This service is intended for personal and spiritual growth and is not a substitute for medical, psychological, legal, or financial advice.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="service-card__read-more"
+            id="full-readings-read-more"
+            aria-expanded="false"
+            aria-controls="full-readings-more"
+          >
+            Read more
+          </button>
           <div class="service-card__options">
             <div class="service-card__option">
               <div class="service-card__option-head">
-                <p class="service-card__option-title">Via Email</p>
-                <a href="readings.html?tier=complete&modality=email#book" class="service-card__book-btn">Book</a>
+                <p class="service-card__option-title">60 min Call — $135</p>
+                <a href="https://calendly.com/aspera-astra" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
               </div>
-              <p class="service-card__option-text">
-                Send your photo, palm images, and birth details. I'll respond with
-                a comprehensive written reading of everything I pick up for you.
-              </p>
-              <p class="service-card__option-cost">$40 US dollars</p>
             </div>
             <div class="service-card__option">
               <div class="service-card__option-head">
-                <p class="service-card__option-title">Via Chat</p>
-                <a href="readings.html?tier=complete&modality=chat#book" class="service-card__book-btn">Book</a>
+                <p class="service-card__option-title">60 min Chat — $100</p>
+                <a href="https://calendly.com/aspera-astra/60-minute-meeting-reading?back=1" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
               </div>
-              <p class="service-card__option-text">
-                A 30-minute live session where we can walk through your full reading
-                and explore the questions on your mind.
-              </p>
-              <p class="service-card__option-cost">$75 US dollars</p>
+            </div>
+            <div class="service-card__option">
+              <div class="service-card__option-head">
+                <p class="service-card__option-title">30 min Chat — $50</p>
+                <a href="https://calendly.com/aspera-astra/30-minute-intuitive-reading?back=1" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
+              </div>
+            </div>
+            <div class="service-card__option">
+              <div class="service-card__option-head">
+                <p class="service-card__option-title">30 min Call — $75</p>
+                <a href="https://calendly.com/aspera-astra/30min?back=1" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
+              </div>
             </div>
           </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-card__moon service-card__moon--quarter" aria-hidden="true">
+            <div class="service-card__moon-glow"></div>
+            <div class="service-card__moon-disc">
+              <span class="service-card__moon-shadow"></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Coaching Session</h3>
+          <p class="service-card__text">
+            This personalized coaching session is designed to help you gain clarity, overcome obstacles, and create meaningful change in your life. Together, we'll explore your current challenges, uncover limiting patterns, and develop practical tools to help you move forward with confidence and intention. My approach combines intuitive insight with compassionate coaching to support your emotional, personal, and spiritual growth in a safe, nonjudgmental space.
+          </p>
+          <a href="https://calendly.com/aspera-astra/coaching-session?back=1&month=2026-11" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-card__moon service-card__moon--eclipse" aria-hidden="true">
+            <div class="service-card__moon-glow"></div>
+            <div class="service-card__moon-disc"></div>
+          </div>
+          <h3 class="service-card__title">Remote Reiki Session</h3>
+          <p class="service-card__text">
+            This session is designed to support you during times of emotional overwhelm, situational depression, anxiety, physical discomfort, stress, or when you simply feel depleted and need a moment to restore balance.
+          </p>
+          <div class="service-card__more" id="reiki-more" hidden>
+            <p>
+              We begin with a 20-minute consultation over Google Meet, where we connect, discuss how you're feeling, and set an intention for the session. Following our conversation, I will send you 40 minutes of remote Reiki energy.
+            </p>
+            <p>
+              You don't need to remain on the call during the Reiki session. You can relax, meditate, rest, sleep, or continue with your day while I focus on sending healing energy to you.
+            </p>
+            <p>
+              Distance is not a limitation to Reiki. All I need is a photo of you and your permission to send energy.
+            </p>
+            <p>
+              My intention is to support relaxation, emotional balance, energetic harmony, and a sense of peace and well-being.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="service-card__read-more"
+            id="reiki-read-more"
+            aria-expanded="false"
+            aria-controls="reiki-more"
+          >
+            Read more
+          </button>
+          <a href="https://calendly.com/aspera-astra/new-meeting?back=1&month=2026-11" class="service-card__book-btn" target="_blank" rel="noopener noreferrer">Book</a>
         </article>
       </div>
 
       <div class="readings__pro-bono reveal" id="pro-bono">
+        <div class="readings__pro-bono-star" aria-hidden="true">
+          <span class="readings__pro-bono-star-glow"></span>
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 2c1.4 14.6 15.4 25.2 30 28.2C47.4 33.2 33.4 43.8 32 58.4 30.6 43.8 16.6 33.2 2 30.2 16.6 27.2 30.6 16.6 32 2z"/>
+          </svg>
+        </div>
+        <p class="readings__pro-bono-kicker">Once a month</p>
         <h3 class="readings__pro-bono-title">Pro Bono Readings</h3>
         <p class="readings__pro-bono-text">
-          I offer pro bono readings to people who are in need and cannot afford help.
-          To apply, please share your name and the country where you live, along with
-          proof of your circumstances.
+          I offer pro bono readings once a month to clients who cannot afford a reading.
+          Please email me at
+          <a href="mailto:aspera.astra.readings@gmail.com?subject=Pro%20Bono%20Reading">aspera.astra.readings@gmail.com</a>
+          with a picture and proof of your financial circumstances.
+          Please also say the country you reside in.
         </p>
 
-        <form
-          class="readings__pro-bono-form"
-          action="https://formsubmit.co/aspera.astra.readings@gmail.com"
-          method="POST"
-          enctype="multipart/form-data"
-        >
-          <input type="hidden" name="_subject" value="Pro bono application — Aspera Astra website">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="text" name="name" placeholder="Your Name" required aria-label="Your name">
-          <input type="text" name="country" placeholder="Country Where You Live" required aria-label="Country where you live">
-          <input type="email" name="email" placeholder="Your Email" required aria-label="Your email">
-          <textarea
-            name="message"
-            placeholder="Tell me about your situation and share any proof or context that supports your application."
-            required
-            aria-label="Your application message"
-          ></textarea>
-          <input type="file" name="proof" accept="image/*" required aria-label="Upload a photo showing where you live, with you in the picture">
-          <p class="readings__pro-bono-note">Attach a photo that shows where you live (you must be in the picture).</p>
-          <button type="submit" class="btn btn--secondary">Apply for Pro Bono Readings</button>
-        </form>
+        <div class="readings__pro-bono-return">
+          <p class="readings__pro-bono-kicker">All I ask in return</p>
+          <p class="readings__pro-bono-return-text">
+            Follow me on Reddit or Instagram, and write me a review.
+          </p>
+
+          <div class="readings__pro-bono-pair">
+            <a class="readings__pro-bono-link" href="https://www.reddit.com/user/aspera-astra/" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="13.2" r="6.2"></circle>
+                <circle cx="9.4" cy="12.6" r="0.8" fill="currentColor" stroke="none"></circle>
+                <circle cx="14.6" cy="12.6" r="0.8" fill="currentColor" stroke="none"></circle>
+                <path d="M9.3 15.4c.8.7 1.7 1 2.7 1s1.9-.3 2.7-1"></path>
+                <path d="M16.2 8.4 17.5 5.4"></path>
+                <circle cx="18.2" cy="4.7" r="1"></circle>
+              </svg>
+              <span class="readings__pro-bono-link-kicker">Follow</span>
+              <span class="readings__pro-bono-link-name">Reddit</span>
+              <span class="readings__pro-bono-link-meta">u/aspera-astra</span>
+            </a>
+            <a class="readings__pro-bono-link" href="https://www.instagram.com/asperaastra_healingspirit/" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+              </svg>
+              <span class="readings__pro-bono-link-kicker">Follow</span>
+              <span class="readings__pro-bono-link-name">Instagram</span>
+              <span class="readings__pro-bono-link-meta">@asperaastra_<wbr>healingspirit</span>
+            </a>
+          </div>
+
+          <a class="readings__pro-bono-review" href="https://www.reddit.com/r/SpellcasterReviews/" target="_blank" rel="noopener noreferrer">
+            <span class="readings__pro-bono-link-kicker">And write me a review</span>
+            <span class="readings__pro-bono-link-name">r/SpellcasterReviews</span>
+          </a>
+        </div>
+
+        <a class="btn btn--primary readings__pro-bono-email" href="mailto:aspera.astra.readings@gmail.com?subject=Pro%20Bono%20Reading">Email me</a>
       </div>
     </div>
   </section>
@@ -1352,7 +1897,7 @@
         <div class="about__content">
           <div class="about__text reveal">
           <p>
-            Hello, my name is Aspera Astra and I am an intuitive healer. My name means
+            Hello, my name is Aspera Astra and I am an intuitive energy reader. My name means
             "through hardship to the stars," and it reflects my belief that our deepest wounds
             often hold the keys to our greatest transformation. I work as a conduit, not a
             director: holding space for what wants to emerge in you.
@@ -1366,7 +1911,7 @@
           </p>
           <p>
             Since then, I have dedicated myself to developing this connection through meditation,
-            spiritual practice, and direct work with my guides. Today, I offer intuitive readings
+            spiritual practice, and direct work with my guides. Today, I offer services
             and spiritual guidance to help people navigate life's challenges, transitions,
             relationships, and questions of purpose.
           </p>
@@ -1382,25 +1927,205 @@
             Thank you for your trust and support. I am honored to be part of your journey.
           </p>
         </div>
-        <div class="reveal">
-          <blockquote class="about__quote">
-            "The answers you seek are already within you,
-            sometimes you just need someone to help you hear them."
-          </blockquote>
-        </div>
         </div>
 
         <figure class="about__image reveal">
-          <picture>
-            <source media="(max-width: 768px)" srcset="assets/about-sunset-mobile.png">
-            <img
-              src="assets/about-sunset.png"
-              alt="Sunset over a calm ocean with the sun glowing at the horizon"
-              width="410"
-              height="1024"
-            >
-          </picture>
+          <img
+            src="assets/%20unilome.png"
+            alt="Unalome"
+          >
         </figure>
+      </div>
+      <blockquote class="about__quote reveal">
+        "The answers you seek are already within you,
+        sometimes you just need someone to help you hear them."
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="section-inner">
+      <p class="section-label reveal">Kind Words</p>
+      <h2 class="section-title reveal">Testimonials</h2>
+      <p class="section-desc reveal">
+        Reflections from people who have received guidance and support through my work.
+      </p>
+
+      <div class="testimonials__carousel" aria-roledescription="carousel" aria-label="Reviews">
+        <div class="testimonials__viewport">
+          <div class="testimonials__track" id="testimonial-track">
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Wow! Just wow! Hands down one of the best! You not only get an honest reading but you get back and forth. No AI slop job! This was back and forth dialogue. You get someone who can tell you straight about your situation by just looking at your eyes. This wasn’t any average reading it was a personalized psychic session. I highly recommend.
+          </blockquote>
+          <p class="testimonial-card__author">— unclechuuu</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Repost since I didn’t have enough karma the first time.<br><br>
+            I recently had a private consultation with Aspera Astra, and what impressed me most was how she picked up on things I hadn’t even mentioned to her. Some of the details she brought up genuinely surprised me.<br><br>
+            What I particularly appreciated was that she didn’t just tell me what she saw. She took the time to explain the situation and taught me how to navigate it, giving me a better understanding of what I could do moving forward.<br><br>
+            I walked away with greater clarity and a sense of direction rather than feeling dependent on someone else for answers.<br><br>
+            It’s still too early to comment on the longer term outcomes, but based on the consultation itself, I found the experience insightful and worthwhile. I would recommend her to anyone looking for guidance.
+          </blockquote>
+          <p class="testimonial-card__author">— <a href="https://www.reddit.com/user/trex-power/" target="_blank" rel="noopener noreferrer">u/trex-power</a></p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            She is just amazing, regardless of the bitterness that comes on the way she still lets me know whatever that is . I felt totally connected and it was a very wonderful session . She’s the best !! 💛
+          </blockquote>
+          <p class="testimonial-card__author">— nuggy_chicken</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            I started reaching out to Aspera when I have seen his/her comment on psyhics sub. I was amazed on what is written there! So I sent a message to give it a try. At first I was expecting just the normal stuff. But what I got from him/her is something I buried down inside. Something I do not really talk about to other people, even to my family. He/she is on point! I did not even expect that to came up.<br><br>
+            I had another reading where in she/he mentioned about what happened to my mom. She/He knew what is going on with my mom exactly!!! And I didnt give any details like name and all that. She/He just knows!<br><br>
+            Not only she/he telling me what he knows but gives me solution on what to do as well.<br><br>
+            This person is just amazing!!!!! Thank you!!!
+          </blockquote>
+          <p class="testimonial-card__author">— meooooowria</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            I appreciated how empathetic Aspera was and surprised by how quickly she picked up on my situation and the emotions surrounding it. You can tell she genuinely cares about the situation and the person. I would definitely go back to her for advice or guidance again! I highly recommend a reading with her!
+          </blockquote>
+          <p class="testimonial-card__author">— ConfusionPure1453</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            This review is long overdue. What can I say?! Reader was very good on picking up the energy of me in my person. The reader was very honest, straightforward and brutal and do not sugarcoat. In the beginning of the reading, I was apprehensive that like I’m not hearing anything good but as the reading went through, you know, there were some positive things about my connection with my person because that’s what my reading was about. And also, the reader was kind enough to give me guidance and advice on how to move forward with my situation because the reader was able to pick up the type of person my interest is. So hopefully I will be able to put everything into action the guidance that the reader gave me and hopefully it’ll be successful. But, I highly recommend this reader, but I will warn you the reader does not sugarcoat if you wanna hear good things this might not be the reader for you. But if you wanna hear the truth, I would recommend this reader and be ready for the outcome and whatever reading comes out of it. Thank you so much for the great reading Aspera and I’m very sorry that it took so long for me to get this review together. Thank you for your time and patience!
+          </blockquote>
+          <p class="testimonial-card__author">— kitty1382</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Omg, this woman literally helped save my relationship! I’ve had a few sessions with her, and from the first reading she described me, my boyfriend, and our relationship so accurately. She picked up on what he was thinking and feeling during a conflict when I had no idea what was going on. She actually suggested that I write him a letter to help repair things instead of pushing the conversation, and a few hours later he called me on his own, apologized, and told me he had been a dick. I was honestly shocked.<br>
+            She’s very direct and doesn’t sugarcoat things, which I actually really appreciated. She also doesn’t use fear or prey on your vulnerabilities. She focuses a lot on what you can do to change the situation rather than making you feel powerless.<br>
+            I also had a coaching session with her that helped me manage my anxiety and understand how to approach my boyfriend differently. I left feeling much calmer and more grounded. She has such a warm energy that talking to her feels like talking to a best friend or the mom I never had. I’m definitely going back, and I’m planning to try her Reiki session too. Highly recommend her! ❤️
+          </blockquote>
+          <p class="testimonial-card__author">— Sea_Cricket_4616</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            I can't begin to say how amazing and uplifting this was. I know i found my person that I can go to when I can't do it myself. I'm able to breathe I got exactly what I needed for me.. I recommend and will let everyone I know about you. Thank you again. Going to definitely do a coaching session I need to focus on me. Pure natural energy and you really care. Yes it's your business but you take your time to do something free because you know people need it and you definitely provided and more
+          </blockquote>
+          <p class="testimonial-card__author">— PrincessMedusa96</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            She responded to my post and thats how i was connected with her. She gave very practical advice and mentioned some of the things about my boss that i cannot verify. She was wrong about some of the things about me. But nevertheless she gave a practical advice that i will try to follow to see if the situation improves. Thank you for your time. :)
+          </blockquote>
+          <p class="testimonial-card__author">— Puddingwee</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Wow! I just finished my reading with Astra and I am completely blown away. She saw me exactly for who I am. She helped me understand what is blocking my true potential. I feel confident in my recent choices because of the information she gave me. I can’t wait till my next reading with her. I feel so clarified!
+          </blockquote>
+          <p class="testimonial-card__author">— MDithy</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Who about that this interview is overdue?But I appreciate the reading I had gave Aspera miniscule detail about my situation and her reading was shockingly insight she described my situation so well. Not to mention she guided me on what to do to make it better!
+          </blockquote>
+          <p class="testimonial-card__author">— ProtegeofElzarMann</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            I had a reading and feel confident that moving forward is the key to my situation. Took the time to explain what is going on. I feel i will be able to move forward with advice given. I'll be back to delve into other questions i have. Thank you for the reading.
+          </blockquote>
+          <p class="testimonial-card__author">— MsTitan9</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Just got a free 5 min reading done from OP and it was pretty accurate and not sugarcoated. Appreciate the clarity given to me! I will take her advice too and hope things get going<br>
+            Highly recommend getting your energy read by OP!! Thanks a lot again 🖤
+          </blockquote>
+          <p class="testimonial-card__author">— Tejas9898</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Very great reader. She was very patient, answered all my questions, was empathetic and didn’t judge me. She was super accurate from the beginning, picked up on a lot of good details and even some truths I didn’t want to accept but needed to hear. She confirmed so much for me.
+            <br><br>
+            UPDATE: her predictions came true for my reads!
+          </blockquote>
+          <p class="testimonial-card__author">— Stuccin1987</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Very sensitive. Honest. Able to assess the situation very well. Gave me some insight to myself, during the reading too.<br><br>
+            I have never had a reading this close to what i got from her. I would recommend her and use her again.
+          </blockquote>
+          <p class="testimonial-card__author">— Available-Writing330</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            really tuned in and picked up on alotttt with no information. very much worth it. was not sugar coated at all. amazing, thank you so much!!!
+          </blockquote>
+          <p class="testimonial-card__author">— Haunting-Egg6087</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            I just had a reading from Astra. She was so spot on and picked up on the situation so clearly. So kind as well! Highly recommended!
+          </blockquote>
+          <p class="testimonial-card__author">— Longjumping-Tea-9572</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            She is very in-depth and has been helping me through a difficult time. Very accurate and compassionate
+          </blockquote>
+          <p class="testimonial-card__author">— GoldenMoonBeauty</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            I would definitely recommend her she is very accurate she very good
+          </blockquote>
+          <p class="testimonial-card__author">— Popular_Exercise4772</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            Very informative, incredibly helpful with reaching closure.
+          </blockquote>
+          <p class="testimonial-card__author">— Stressed_Student3</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            She is just amazing!!!
+          </blockquote>
+          <p class="testimonial-card__author">— nuggy_chicken</p>
+        </article>
+
+        <article class="testimonial-card">
+          <blockquote class="testimonial-card__quote">
+            10/10!! Her readings are on point and she doesn’t sugarcoat. She tapped into me and my guys energy very easily and also gives you good advice on how to navigate what you’re going through. Also things that she has said has happened a few times. Love her!
+          </blockquote>
+        </article>
+          </div>
+        </div>
+        <div class="testimonials__controls">
+          <button type="button" class="testimonials__btn" id="testimonial-prev" aria-label="Previous review">‹</button>
+          <p class="testimonials__status" aria-live="polite"><span id="testimonial-current">1</span> of <span id="testimonial-total">20</span></p>
+          <button type="button" class="testimonials__btn" id="testimonial-next" aria-label="Next review">›</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1431,7 +2156,7 @@
       <span aria-hidden="true">·</span>
       <a href="https://www.instagram.com/asperaastra_healingspirit" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
-    <p class="footer__copy">&copy; 2026 Aspera Astra · Intuitive Healer</p>
+    <p class="footer__copy">&copy; 2026 Aspera Astra · Intuitive energy reader</p>
   </footer>
 
   <script>
@@ -1442,12 +2167,13 @@
 
     function updateScrollEffects() {
       const scrollY = window.scrollY;
+      const vh = window.innerHeight;
 
       nav.classList.toggle('scrolled', scrollY > 40);
 
       const heroBg = document.querySelector('.hero-bg');
       if (heroBg) {
-        const fade = Math.min(scrollY / (window.innerHeight * 0.85), 1);
+        const fade = Math.min(scrollY / (vh * 0.85), 1);
         heroBg.style.opacity = String(1 - fade * 0.85);
       }
     }
@@ -1464,6 +2190,85 @@
 
     updateScrollEffects();
 
+    function placeHeroContent() {
+      const content = document.querySelector('.hero__content');
+      const plate = document.querySelector('.hero-bg__plate');
+      if (!content || !plate) return;
+
+      content.style.marginTop = '0px';
+
+      const plateRect = plate.getBoundingClientRect();
+      const imageAspect = 698 / 550;
+      const fittedHeight = Math.min(plateRect.height, plateRect.width / imageAspect);
+      const imageTop = plateRect.top + window.scrollY + (plateRect.height - fittedHeight) / 2;
+      const belowStar = imageTop + fittedHeight * 0.48;
+      const gap = window.innerWidth <= 768 ? 20 : 12;
+      const contentTop = content.getBoundingClientRect().top + window.scrollY;
+      content.style.marginTop = Math.max(0, Math.round(belowStar + gap - contentTop)) + 'px';
+    }
+
+    window.addEventListener('resize', placeHeroContent);
+    window.addEventListener('load', placeHeroContent);
+    placeHeroContent();
+
+    const testimonialTrack = document.getElementById('testimonial-track');
+    const testimonialCards = testimonialTrack ? [...testimonialTrack.children] : [];
+    const testimonialPrev = document.getElementById('testimonial-prev');
+    const testimonialNext = document.getElementById('testimonial-next');
+    const testimonialCurrent = document.getElementById('testimonial-current');
+    const testimonialTotal = document.getElementById('testimonial-total');
+    let testimonialIndex = 0;
+
+    function showTestimonial(nextIndex) {
+      if (!testimonialTrack || !testimonialCards.length) return;
+      testimonialIndex = (nextIndex + testimonialCards.length) % testimonialCards.length;
+      testimonialTrack.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+      const viewport = testimonialTrack.parentElement;
+      const card = testimonialCards[testimonialIndex];
+      if (viewport && card) viewport.style.height = card.offsetHeight + 'px';
+      if (testimonialCurrent) testimonialCurrent.textContent = String(testimonialIndex + 1);
+      if (testimonialTotal) testimonialTotal.textContent = String(testimonialCards.length);
+    }
+
+    if (testimonialPrev && testimonialNext) {
+      testimonialPrev.addEventListener('click', () => showTestimonial(testimonialIndex - 1));
+      testimonialNext.addEventListener('click', () => showTestimonial(testimonialIndex + 1));
+      let touchStartX = 0;
+      testimonialTrack.addEventListener('touchstart', event => {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      testimonialTrack.addEventListener('touchend', event => {
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) < 40) return;
+        showTestimonial(testimonialIndex + (delta < 0 ? 1 : -1));
+      }, { passive: true });
+      window.addEventListener('resize', () => showTestimonial(testimonialIndex));
+      showTestimonial(0);
+    }
+
+    const readMoreBtn = document.getElementById('readings-read-more');
+    const readMoreContent = document.getElementById('readings-disclosure-more');
+
+    if (readMoreBtn && readMoreContent) {
+      readMoreBtn.addEventListener('click', () => {
+        const isCollapsed = readMoreContent.hidden;
+        readMoreContent.hidden = !isCollapsed;
+        readMoreBtn.setAttribute('aria-expanded', String(isCollapsed));
+        readMoreBtn.textContent = isCollapsed ? 'Read Less' : 'Read More';
+      });
+    }
+
+    document.querySelectorAll('.service-card__read-more').forEach(btn => {
+      const content = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!content) return;
+      btn.addEventListener('click', () => {
+        const isCollapsed = content.hidden;
+        content.hidden = !isCollapsed;
+        btn.setAttribute('aria-expanded', String(isCollapsed));
+        btn.textContent = isCollapsed ? 'Read less' : 'Read more';
+      });
+    });
+
     toggle.addEventListener('click', () => {
       const open = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
@@ -1479,7 +2284,7 @@
     );
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    document.querySelectorAll('.contact__form, .readings__pro-bono-form').forEach(form => {
+    document.querySelectorAll('.contact__form').forEach(form => {
       form.addEventListener('submit', async e => {
         e.preventDefault();
         const button = form.querySelector('button[type="submit"]');
@@ -1496,12 +2301,7 @@
 
           if (!response.ok) throw new Error('Send failed');
 
-          const isProBono = form.classList.contains('readings__pro-bono-form');
-          alert(
-            isProBono
-              ? 'Thank you. Your pro bono application has been sent.'
-              : 'Thank you for reaching out. Your inquiry has been sent.'
-          );
+          alert('Thank you for reaching out. Your inquiry has been sent.');
           form.reset();
         } catch (err) {
           alert('Something went wrong. Please email aspera.astra.readings@gmail.com directly.');
@@ -1512,6 +2312,6 @@
       });
     });
   </script>
-  <script src="assets/wave-circles.js"></script>
+  <script src="assets/night-stars.js"></script>
 </body>
 </html>
